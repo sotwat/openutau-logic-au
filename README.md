@@ -6,6 +6,8 @@ ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic
 
 歌声ライブラリ・譜面・Logic Proは含みません。AutoPitchwriterとEnuPitchの本体・モデル・実行環境は初回に配布元から取得するため、インターネット接続が必要です。Developer ID署名・公証はありません。
 
+CLASSIC用の追加エンジンMelosをApple Siliconネイティブで導入する場合は、[エンジンの導入手順](docs/classic-engines.md)を参照してください。付属モデルは非商用条件で、公開ZIPには同梱していません。
+
 ## 開発版の追加機能
 
 - **COEIROINK音源の歌唱合成**：ONNXへ変換したCOEIROINK v2／MYCOEIROINKの音源を選び、音符の音高・長さで歌わせます。ノート音量・歌唱テクニックを保持し、COEIROINK本体の起動は不要です。[準備と使い方](docs/coeiroink.md)。公開ZIPのone-click.8には未収録です。
