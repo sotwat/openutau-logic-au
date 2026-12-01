@@ -48,8 +48,10 @@ install_singer() {
     fi
     mv "$stage/$folder" "$singers/$folder"
 }
-install_singer tokine-ds.zip '花園トキネDS v1.4.0'
-install_singer tokine-utau.zip HanazonoTokine_3pitch
+if [ -f "$payload/tokine-ds.zip" ] || [ -f "$payload/tokine-utau.zip" ]; then
+    install_singer tokine-ds.zip '花園トキネDS v1.4.0'
+    install_singer tokine-utau.zip HanazonoTokine_3pitch
+fi
 backup_root="$install_home/Applications/OpenUtau Bridge Backups"
 mkdir -p "$install_home/Applications" "$(dirname "$component")" "$(dirname "$relay")" \
     "$(dirname "$agent")" "$(dirname "$prefs")" "$backup_root"

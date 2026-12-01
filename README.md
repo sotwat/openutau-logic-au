@@ -1,10 +1,12 @@
 # OpenUtau AU — Logic Pro・Apple Silicon版
 
-[最新版のセットアップZIPをダウンロード](https://github.com/sotwat/openutau-logic-au/releases/latest)
+## [花園トキネ同梱版をダウンロード](https://github.com/sotwat/openutau-logic-au/releases/download/logic-au-0.1.576-one-click.14/OpenUtau-Logic-AU-0.1.576-one-click.14-macos-arm64.zip)
+
+[歌声音源なし版](https://github.com/sotwat/openutau-logic-au/releases/download/logic-au-0.1.576-one-click.14/OpenUtau-Logic-AU-0.1.576-one-click.14-macos-arm64-without-singers.zip)
 
 ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.14** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
 
-歌手一覧から「花園トキネDS v1.4.0」とUTAU版「花園トキネ」を選べます。UTAU版は通常がA4収録、PowerfulがD4収録、BoyishがA3収録です。
+花園トキネ同梱版では、歌手一覧から「花園トキネDS v1.4.0」とUTAU版「花園トキネ」を選べます。
 
 - **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)
 

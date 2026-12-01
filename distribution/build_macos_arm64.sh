@@ -11,6 +11,12 @@ expected_core_sha=d6973a5ca8d15170f3d4c227050f8ac0926e0c36cc1316d65afd66a81de963
 expected_axis_sha=3916c65a4a9d838496e2cedc9a9846c090e61998043bff637e35709ef2d09b31
 name="OpenUtau-Logic-AU-${version}-macos-arm64"
 
+case "${1:-}" in
+    "") bundle_singers=true ;;
+    --without-singers) bundle_singers=false; name="$name-without-singers" ;;
+    *) echo "Usage: $0 [--without-singers]" >&2; exit 2 ;;
+esac
+
 test -d "$app" || { echo "OpenUtau app not found: $app" >&2; exit 1; }
 actual_app_sha=$(shasum -a 256 "$app/Contents/MacOS/OpenUtau" | awk '{print $1}')
 test "$actual_app_sha" = "$expected_app_sha" ||
@@ -64,11 +70,13 @@ cat > "$setup/Contents/Info.plist" <<'PLIST'
 PLIST
 clang -fobjc-arc -fblocks -arch arm64 -mmacosx-version-min=11.0 -framework Cocoa \
     "$repo/distribution/setup_macos.m" -o "$setup/Contents/MacOS/Setup"
-ds_archive=${TOKINE_DS_ARCHIVE:-"$repo/build/singers/HanazonoTokineDS-v1.4.0.zip"}
-utau_archive=${TOKINE_UTAU_ARCHIVE:-"$HOME/Downloads/花園トキネ_声色切替_A4-D4-A3_20260925.zip"}
-cp "$ds_archive" "$resources/payload/tokine-ds.zip"
-cp "$utau_archive" "$resources/payload/tokine-utau.zip"
-(cd "$resources/payload" && shasum -a 256 -c "$repo/distribution/singers.sha256")
+if "$bundle_singers"; then
+    ds_archive=${TOKINE_DS_ARCHIVE:-"$repo/build/singers/HanazonoTokineDS-v1.4.0.zip"}
+    utau_archive=${TOKINE_UTAU_ARCHIVE:-"$HOME/Downloads/花園トキネ_声色切替_A4-D4-A3_20260925.zip"}
+    cp "$ds_archive" "$resources/payload/tokine-ds.zip"
+    cp "$utau_archive" "$resources/payload/tokine-utau.zip"
+    (cd "$resources/payload" && shasum -a 256 -c "$repo/distribution/singers.sha256")
+fi
 ditto "$app" "$resources/payload/OpenUtau.app"
 python3 "$repo/scripts/configure_macos_documents.py" "$resources/payload/OpenUtau.app"
 sh "$repo/scripts/bundle_chiaki.sh" "$resources/payload/OpenUtau.app" "${CHIAKI_ARCHIVE:-$repo/build/vocoders/chiaki.oudep}"
@@ -93,7 +101,10 @@ ditto "$repo/distribution/README.md" "$stage/README.md"
         'payload/OpenUtau.app/Contents/MacOS/openutau-register-files' \
         'payload/OpenUtau.app/Contents/Info.plist' \
         'payload/OpenUtau Bridge.component/Contents/MacOS/OpenUtau Bridge' \
-        'payload/tokine-ds.zip' 'payload/tokine-utau.zip' 'payload/openutau-bridge-relay' > SHA256SUMS
+        'payload/openutau-bridge-relay' > SHA256SUMS
+    if "$bundle_singers"; then
+        shasum -a 256 payload/tokine-ds.zip payload/tokine-utau.zip >> SHA256SUMS
+    fi
     find payload/OpenUtau.app/Contents/Resources/AutoTuning -type f -print0 |
         xargs -0 shasum -a 256 >> SHA256SUMS
 )

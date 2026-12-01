@@ -48,13 +48,17 @@ def main():
         assert json.loads(prefs.read_text()) == {'Channel': 'alpha', 'Beta': False, 'UserSetting': 42}
         ds = singer.parent / '花園トキネDS v1.4.0'
         classic = singer.parent / 'HanazonoTokine_3pitch'
-        assert (ds / 'dsconfig.yaml').is_file() and list(ds.glob('*.onnx'))
-        assert len(list(classic.glob('*/*.wav'))) == 585
-        assert len(list(classic.glob('*/oto.ini'))) == 3
-        for oto in classic.glob('*/oto.ini'):
-            for row in oto.read_text(encoding='cp932').splitlines():
-                if '=' in row:
-                    assert (oto.parent / row.split('=', 1)[0]).is_file(), row
+        if archive.name.endswith('-without-singers.zip'):
+            assert not ds.exists() and not classic.exists()
+            assert not list((resources / 'payload').glob('tokine-*.zip'))
+        else:
+            assert (ds / 'dsconfig.yaml').is_file() and list(ds.glob('*.onnx'))
+            assert len(list(classic.glob('*/*.wav'))) == 585
+            assert len(list(classic.glob('*/oto.ini'))) == 3
+            for oto in classic.glob('*/oto.ini'):
+                for row in oto.read_text(encoding='cp932').splitlines():
+                    if '=' in row:
+                        assert (oto.parent / row.split('=', 1)[0]).is_file(), row
         assert singer.read_text() == 'user data'
         agent = plistlib.loads((home / 'Library/LaunchAgents/moe.kakaru.openutau-bridge-relay.plist').read_bytes())
         assert agent['ProgramArguments'] == [str(home / 'Library/Application Support/OpenUtau Bridge/openutau-bridge-relay')]
