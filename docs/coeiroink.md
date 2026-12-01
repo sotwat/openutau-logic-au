@@ -1,6 +1,6 @@
 # COEIROINK音源で歌わせる
 
-開発版のOpenUtau AUは、ONNXへ変換したCOEIROINK v2／MYCOEIROINKのVITS音源を読み込めます。UtauV 0.0.1.6のMIT実装を移植しました。公開ZIPのone-click.8には未収録です。
+開発版のOpenUtau AUは、ONNXへ変換したCOEIROINK v2／MYCOEIROINKのVITS音源を読み込めます。UtauV 0.0.1.6のMIT実装を移植しました。
 
 ## 音源の準備
 

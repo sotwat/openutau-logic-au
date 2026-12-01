@@ -30,7 +30,8 @@ test "$official_hash" = 7e02c12ad8746464dc44ab1bd84b3644d0d4835fc88c68a8c3c4d973
 test "$official_hash" = 776f6f024570b3569c5a4049080451f706c923272819ed5bf67b84bc72ef6ea3 || \
 test "$official_hash" = 6cd1778d136f9fb58e6c05fda0e84abdca0527b4a765a08a662e90fabb5285a2 || \
 test "$official_hash" = d782462ac40fdec5bc4c203e22952798d98f94ea42eef864ac4284aa1861b7b8 || \
-test "$official_hash" = d977ed29622347b1def191d9f238dad1de85a13671bcc228273d8d76a3b3870f || {
+test "$official_hash" = d977ed29622347b1def191d9f238dad1de85a13671bcc228273d8d76a3b3870f || \
+test "$official_hash" = 9374fd22464424c4c998e9c754eba2da61d49f7872c3450608df0ef80578079e || {
     echo 'Expected official or current OpenUtau AU 0.1.576 app.' >&2
     exit 1
 }

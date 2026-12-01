@@ -2,7 +2,7 @@
 
 [最新版のセットアップZIPをダウンロード](https://github.com/sotwat/openutau-logic-au/releases/latest)
 
-ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.8** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
+ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.9** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
 
 歌声ライブラリ・譜面・Logic Proは含みません。AutoPitchwriterとEnuPitchの本体・モデル・実行環境は初回に配布元から取得するため、インターネット接続が必要です。Developer ID署名・公証はありません。
 
@@ -10,9 +10,9 @@ CLASSIC用の追加エンジンMelosをApple Siliconネイティブで導入す�
 
 ## 開発版の追加機能
 
-- **COEIROINK音源の歌唱合成**：ONNXへ変換したCOEIROINK v2／MYCOEIROINKの音源を選び、音符の音高・長さで歌わせます。ノート音量・歌唱テクニックを保持し、COEIROINK本体の起動は不要です。[準備と使い方](docs/coeiroink.md)。公開ZIPのone-click.8には未収録です。
-- **UtauV Auto Pitch**：UtauVのONNXモデルでAI自動調声。ピアノロールの「AP」または「一括編集 → 自動調声 → UtauV Auto Pitch」から使えます。ノート音量・歌唱テクニック・ビブラートを保持し、選択ノートのPITDだけを更新します。ノート中央の恒常的なずれを除き、AIの変化量を25%・最大±25セントに抑えます。初回に作者の安定版モデル1.2（約4.8 MB）を取得し、Apple Silicon上で推論します。公開ZIPのone-click.8には未収録です。
-- **音声からピッチ転写**：同梱のpYIN／WORLDを使い、音声ファイルから選択ノートのカーブへ転写。位置合わせ・点数削減・Undoに対応し、追加モデルは不要です。[使い方と公式の既存機能との違い](docs/audio-pitch-transfer.md)。公開ZIPのone-click.8には未収録です。
+- **COEIROINK音源の歌唱合成**：ONNXへ変換したCOEIROINK v2／MYCOEIROINKの音源を選び、音符の音高・長さで歌わせます。ノート音量・歌唱テクニックを保持し、COEIROINK本体の起動は不要です。[準備と使い方](docs/coeiroink.md)。
+- **UtauV Auto Pitch**：UtauVのONNXモデルでAI自動調声。ピアノロールの「AP」または「一括編集 → 自動調声 → UtauV Auto Pitch」から使えます。ノート音量・歌唱テクニック・ビブラートを保持し、選択ノートのPITDだけを更新します。ノート中央の恒常的なずれを除き、AIの変化量を25%・最大±25セントに抑えます。初回に作者の安定版モデル1.2（約4.8 MB）を取得し、Apple Silicon上で推論します。
+- **音声からピッチ転写**：同梱のpYIN／WORLDを使い、音声ファイルから選択ノートのカーブへ転写。位置合わせ・点数削減・Undoに対応し、追加モデルは不要です。[使い方と公式の既存機能との違い](docs/audio-pitch-transfer.md)。
 
 ## 公式配布版に追加した機能
 
