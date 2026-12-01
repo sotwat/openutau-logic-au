@@ -22,9 +22,9 @@ Apple Silicon Mac・Logic Pro向けです。Logic Proは別途必要です。イ
 
 ## 収録内容とライセンス
 
-この配布は `0.1.576-one-click.11`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
+この配布は `0.1.576-one-click.12`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
 
-- **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。EZVは公式配布の `ezv_for_diffsinger.oudep` を「ツール → 依存関係をインストール」から導入すると選択できます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)・[EZV](https://github.com/matax2bi/ezv-for-diffsinger/releases/tag/v2.0.0)
+- **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)
 
 
 ### 公式配布版に追加した機能

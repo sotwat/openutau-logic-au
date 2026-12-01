@@ -3,11 +3,11 @@ set -eu
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 app=${OPENUTAU_APP:-/Applications/OpenUtau AU.app}
-version=0.1.576-one-click.11
+version=0.1.576-one-click.12
 expected_app_sha=8c2057d28069b0a7b2c80b75a7fc557d7a5d7c0b8ac25fc09178f82293de9be0
 expected_release_app_sha=f884222706d0cacd6e3bdc75fd281d631d55955aec38ad8015c1f95842b6bb16
-expected_dll_sha=f60f41a668d12b394ee0c195a03fb09af526f267a0d3842ed8ef6400b6b014ae
-expected_core_sha=e2944fe5c6eea4765e9d9f380d3e1f79f9ced3ddd3c5ec88265bd13d251e3fe0
+expected_dll_sha=4f7db7bc109ddd65d3530b88a4b15a34bd6362f2a11b3d69ee5d7a41743c940f
+expected_core_sha=d6973a5ca8d15170f3d4c227050f8ac0926e0c36cc1316d65afd66a81de963ca
 expected_axis_sha=3916c65a4a9d838496e2cedc9a9846c090e61998043bff637e35709ef2d09b31
 name="OpenUtau-Logic-AU-${version}-macos-arm64"
 

@@ -96,7 +96,7 @@ diff --git a/OpenUtau.Core/DiffSinger/DiffSingerRenderer.cs b/OpenUtau.Core/Diff
 diff --git a/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs b/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs
 --- a/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs
 +++ b/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs
-@@ -1,9 +1,28 @@
+@@ -1,9 +1,27 @@
  ﻿using System;
  using System.IO;
 +using OpenUtau.Core.Util;
@@ -107,10 +107,9 @@ diff --git a/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs b/OpenUtau.Core/DiffS
 +    public static class DiffSingerVocoder {
 +        public static class Options {
 +            public const string Chiaki = "chiaki_vocoder_2026.11.1";
-+            public const string Ezv = "ezv_for_diffsinger";
 +
 +            public static string? FindPath(string? id) {
-+                if (id != Chiaki && id != Ezv) { return null; }
++                if (id != Chiaki) { return null; }
 +                var path = Path.Combine(PathManager.Inst.DependencyPath, id);
 +                if (File.Exists(Path.Combine(path, "vocoder.yaml"))) { return path; }
 +                if (id == Chiaki) {
@@ -128,7 +127,7 @@ diff --git a/OpenUtau.Core/DiffSinger/DiffSingerVocoder.cs b/OpenUtau.Core/DiffS
 diff --git a/OpenUtau/ViewModels/TrackSettingsViewModel.cs b/OpenUtau/ViewModels/TrackSettingsViewModel.cs
 --- a/OpenUtau/ViewModels/TrackSettingsViewModel.cs
 +++ b/OpenUtau/ViewModels/TrackSettingsViewModel.cs
-@@ -12,6 +12,12 @@
+@@ -12,6 +12,11 @@
  
  namespace OpenUtau.App.ViewModels {
      partial class TrackSettingsViewModel : ViewModelBase {
@@ -136,17 +135,16 @@ diff --git a/OpenUtau/ViewModels/TrackSettingsViewModel.cs b/OpenUtau/ViewModels
 +        public string[] Vocoders { get; }
 +        [Reactive] public partial string? Vocoder { get; set; }
 +
-+        public void OpenEzvDownload() => OS.OpenWeb("https://github.com/matax2bi/ezv-for-diffsinger/releases/tag/v2.0.0");
 +
          public UTrack Track { get; private set; }
          public ObservableCollectionExtended<IResampler> Resamplers => resamplers;
          [Reactive] public partial IResampler? Resampler { get; set; }
-@@ -45,6 +51,12 @@
+@@ -45,6 +50,12 @@
          public TrackSettingsViewModel(UTrack track) {
              ToolsManager.Inst.Initialize();
              Track = track;
-+            var ids = new[] { Core.DiffSinger.DiffSingerVocoder.Options.Chiaki, Core.DiffSinger.DiffSingerVocoder.Options.Ezv };
-+            var labels = new[] { "Chiaki", "EZV" };
++            var ids = new[] { Core.DiffSinger.DiffSingerVocoder.Options.Chiaki };
++            var labels = new[] { "Chiaki" };
 +            Vocoders = new[] { "Singer default" }.Concat(labels.Where((_, i) =>
 +                Core.DiffSinger.DiffSingerVocoder.Options.FindPath(ids[i]) != null)).ToArray();
 +            Vocoder = ids.Select((id, i) => (id, label: labels[i]))
@@ -154,7 +152,7 @@ diff --git a/OpenUtau/ViewModels/TrackSettingsViewModel.cs b/OpenUtau/ViewModels
              if (!string.IsNullOrEmpty(Track.RendererSettings.renderer)) {
                  var renderer = Track.RendererSettings.renderer;
                  resamplers.AddRange(ToolsManager.Inst.Resamplers);
-@@ -132,6 +144,19 @@
+@@ -132,6 +143,18 @@
                  string? id = Graph.Id;
                  Core.ExpressionGraph.ExpressionGraphEdits.Apply(project, draft => draft.TrackOverrides[index] = id);
              }
@@ -162,7 +160,6 @@ diff --git a/OpenUtau/ViewModels/TrackSettingsViewModel.cs b/OpenUtau/ViewModels
 +                var updated = Track.RendererSettings.Clone();
 +                updated.vocoder = Vocoder switch {
 +                    "Chiaki" => Core.DiffSinger.DiffSingerVocoder.Options.Chiaki,
-+                    "EZV" => Core.DiffSinger.DiffSingerVocoder.Options.Ezv,
 +                    _ => string.Empty,
 +                };
 +                if (updated.vocoder != (Track.RendererSettings.vocoder ?? string.Empty)) {
@@ -177,14 +174,13 @@ diff --git a/OpenUtau/ViewModels/TrackSettingsViewModel.cs b/OpenUtau/ViewModels
 diff --git a/OpenUtau/Views/TrackSettingsDialog.axaml b/OpenUtau/Views/TrackSettingsDialog.axaml
 --- a/OpenUtau/Views/TrackSettingsDialog.axaml
 +++ b/OpenUtau/Views/TrackSettingsDialog.axaml
-@@ -32,6 +32,11 @@
+@@ -32,6 +32,10 @@
          <Button Grid.Column="2" Content="{DynamicResource dialogs.tracksettings.setasdefault}"
                  HorizontalAlignment="Stretch" Command="{Binding SetDefaultWavtool}"/>
        </Grid>
 +      <StackPanel IsVisible="{Binding HasVocoder}">
 +        <TextBlock Text="Vocoder"/>
 +        <ComboBox HorizontalAlignment="Stretch" ItemsSource="{Binding Vocoders}" SelectedItem="{Binding Vocoder}"/>
-+        <Button Content="EZV download" Command="{Binding OpenEzvDownload}"/>
 +      </StackPanel>
        <TextBlock Text="{DynamicResource tracks.expressiongraph}" IsVisible="{Binding HasRenderer}"/>
        <ComboBox HorizontalAlignment="Stretch" IsVisible="{Binding HasRenderer}"
