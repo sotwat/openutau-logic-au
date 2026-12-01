@@ -22,7 +22,7 @@ Apple Silicon Mac・Logic Pro向けです。Logic Proは別途必要です。イ
 
 ## 収録内容とライセンス
 
-この配布は `0.1.576-one-click.12`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
+この配布は `0.1.576-one-click.13`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
 
 - **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)
 

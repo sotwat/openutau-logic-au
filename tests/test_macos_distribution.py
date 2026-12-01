@@ -19,7 +19,7 @@ def main():
         extensions = {ext for item in info['CFBundleDocumentTypes'] for ext in item['CFBundleTypeExtensions']}
         assert extensions == {'ust', 'ustx', 'mid', 'midi'}
         assert info['CFBundleDisplayName'] == 'OpenUtau AU'
-        assert info['CFBundleVersion'] == '0.1.576.12'
+        assert info['CFBundleVersion'] == '0.1.576.13'
         assert (resources / 'payload/OpenUtau.app/Contents/MacOS/openutau-register-files').exists()
 
         chiaki = resources / "payload/OpenUtau.app/Contents/Resources/Vocoders/chiaki_vocoder_2026.11.1"

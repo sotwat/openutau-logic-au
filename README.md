@@ -2,7 +2,7 @@
 
 [最新版のセットアップZIPをダウンロード](https://github.com/sotwat/openutau-logic-au/releases/latest)
 
-ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.12** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
+ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.13** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
 
 - **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)
 

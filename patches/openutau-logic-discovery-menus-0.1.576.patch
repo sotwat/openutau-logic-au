@@ -26,7 +26,7 @@ diff --git a/OpenUtau/Controls/PianoRoll.axaml b/OpenUtau/Controls/PianoRoll.axa
    <UserControl.Styles>
      <StyleInclude Source="/Styles/PianoRollStyles.axaml"/>
 +    <Style Selector="MenuItem /template/ Popup#PART_Popup">
-+      <Setter Property="ShouldUseOverlayLayer" Value="{OnPlatform macOS=True, Default=False}"/>
++      <Setter Property="ShouldUseOverlayLayer" Value="True"/>
 +    </Style>
    </UserControl.Styles>
    <Border>
