@@ -31,6 +31,7 @@ test "$official_hash" = 776f6f024570b3569c5a4049080451f706c923272819ed5bf67b84bc
 test "$official_hash" = 6cd1778d136f9fb58e6c05fda0e84abdca0527b4a765a08a662e90fabb5285a2 || \
 test "$official_hash" = d782462ac40fdec5bc4c203e22952798d98f94ea42eef864ac4284aa1861b7b8 || \
 test "$official_hash" = d977ed29622347b1def191d9f238dad1de85a13671bcc228273d8d76a3b3870f || \
+test "$official_hash" = 5bd2f3649105154c0f2fcf6cfa9ef5303362078aea371d4d2761ba5dcdc40365 || \
 test "$official_hash" = 9374fd22464424c4c998e9c754eba2da61d49f7872c3450608df0ef80578079e || {
     echo 'Expected official or current OpenUtau AU 0.1.576 app.' >&2
     exit 1
@@ -168,6 +169,14 @@ if git -C "$source_dir" apply --check "$cache_recovery_patch" 2>/dev/null; then
     git -C "$source_dir" apply "$cache_recovery_patch"
 elif ! git -C "$source_dir" apply --reverse --check "$cache_recovery_patch" 2>/dev/null; then
     echo 'Source differs from the expected DiffSinger cache recovery patch state.' >&2
+    exit 1
+fi
+
+discovery_patch="$repo/patches/openutau-logic-discovery-menus-0.1.576.patch"
+if git -C "$source_dir" apply --ignore-space-change --check "$discovery_patch" 2>/dev/null; then
+    git -C "$source_dir" apply --ignore-space-change "$discovery_patch"
+elif ! git -C "$source_dir" apply --ignore-space-change --reverse --check "$discovery_patch" 2>/dev/null; then
+    echo 'Unexpected DAW discovery or piano roll menu source.' >&2
     exit 1
 fi
 
