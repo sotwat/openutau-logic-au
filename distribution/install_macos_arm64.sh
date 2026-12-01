@@ -27,6 +27,29 @@ component="$install_home/Library/Audio/Plug-Ins/Components/OpenUtau Bridge.compo
 relay="$install_home/Library/Application Support/OpenUtau Bridge/openutau-bridge-relay"
 agent="$install_home/Library/LaunchAgents/moe.kakaru.openutau-bridge-relay.plist"
 prefs="$install_home/Library/OpenUtau/prefs.json"
+singers="$install_home/Library/OpenUtau/Singers"
+mkdir -p "$singers"
+stage=$(mktemp -d "$(dirname "$singers")/.tokine.XXXXXX")
+trap 'rm -rf "$stage"' EXIT
+install_singer() {
+    archive=$1
+    folder=$2
+    if [ -e "$singers/$folder" ]; then
+        test -f "$singers/$folder/character.yaml" || { echo "音源の配置先を確認してください：$singers/$folder" >&2; exit 1; }
+        return
+    fi
+    ditto -x -k "$payload/$archive" "$stage"
+    test -f "$stage/$folder/character.yaml"
+    if [ "$archive" = tokine-utau.zip ]; then
+        # The D4 oto references thirteen A3 recordings by their pre-release directory name.
+        oto="$stage/$folder/D4/oto.ini"
+        LC_ALL=C sed 's|^\.\./New7mora 2026-08-20 A3/|../A3/|' "$oto" > "$oto.tmp"
+        mv "$oto.tmp" "$oto"
+    fi
+    mv "$stage/$folder" "$singers/$folder"
+}
+install_singer tokine-ds.zip '花園トキネDS v1.4.0'
+install_singer tokine-utau.zip HanazonoTokine_3pitch
 backup_root="$install_home/Applications/OpenUtau Bridge Backups"
 mkdir -p "$install_home/Applications" "$(dirname "$component")" "$(dirname "$relay")" \
     "$(dirname "$agent")" "$(dirname "$prefs")" "$backup_root"

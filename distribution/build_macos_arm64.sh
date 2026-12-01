@@ -3,7 +3,7 @@ set -eu
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 app=${OPENUTAU_APP:-/Applications/OpenUtau AU.app}
-version=0.1.576-one-click.13
+version=0.1.576-one-click.14
 expected_app_sha=532348dd2f01f0945a051d7d5484a1db4c35061c27bc4e5a8bb6606eef465113
 expected_release_app_sha=f884222706d0cacd6e3bdc75fd281d631d55955aec38ad8015c1f95842b6bb16
 expected_dll_sha=daba751e75f94524d2f81f33e7b3aa1c8b83fc191db949baed998947e512c4a3
@@ -64,6 +64,11 @@ cat > "$setup/Contents/Info.plist" <<'PLIST'
 PLIST
 clang -fobjc-arc -fblocks -arch arm64 -mmacosx-version-min=11.0 -framework Cocoa \
     "$repo/distribution/setup_macos.m" -o "$setup/Contents/MacOS/Setup"
+ds_archive=${TOKINE_DS_ARCHIVE:-"$repo/build/singers/HanazonoTokineDS-v1.4.0.zip"}
+utau_archive=${TOKINE_UTAU_ARCHIVE:-"$HOME/Downloads/花園トキネ_声色切替_A4-D4-A3_20260925.zip"}
+cp "$ds_archive" "$resources/payload/tokine-ds.zip"
+cp "$utau_archive" "$resources/payload/tokine-utau.zip"
+(cd "$resources/payload" && shasum -a 256 -c "$repo/distribution/singers.sha256")
 ditto "$app" "$resources/payload/OpenUtau.app"
 python3 "$repo/scripts/configure_macos_documents.py" "$resources/payload/OpenUtau.app"
 sh "$repo/scripts/bundle_chiaki.sh" "$resources/payload/OpenUtau.app" "${CHIAKI_ARCHIVE:-$repo/build/vocoders/chiaki.oudep}"
@@ -88,7 +93,7 @@ ditto "$repo/distribution/README.md" "$stage/README.md"
         'payload/OpenUtau.app/Contents/MacOS/openutau-register-files' \
         'payload/OpenUtau.app/Contents/Info.plist' \
         'payload/OpenUtau Bridge.component/Contents/MacOS/OpenUtau Bridge' \
-        'payload/openutau-bridge-relay' > SHA256SUMS
+        'payload/tokine-ds.zip' 'payload/tokine-utau.zip' 'payload/openutau-bridge-relay' > SHA256SUMS
     find payload/OpenUtau.app/Contents/Resources/AutoTuning -type f -print0 |
         xargs -0 shasum -a 256 >> SHA256SUMS
 )

@@ -2,7 +2,9 @@
 
 ZIPを展開して「セットアップ.app」を開くと、インストールが始まります。ターミナル操作は不要です。
 
-OpenUtau AU、OpenUtau BridgeのAU音源、中継を配置し、AUの登録・検証と中継の起動まで自動で行います。「セットアップ完了」が表示されたら導入完了です。既存ファイルはユーザーのApplications内のOpenUtau Bridge Backupsに保存します。歌声ライブラリや譜面は含みません。
+歌手一覧から「花園トキネDS v1.4.0」とUTAU版「花園トキネ」を選べます。UTAU版は通常がA4収録、PowerfulがD4収録、BoyishがA3収録です。
+
+OpenUtau AU、OpenUtau BridgeのAU音源、中継を配置し、AUの登録・検証と中継の起動まで自動で行います。「セットアップ完了」が表示されたら導入完了です。既存ファイルはユーザーのApplications内のOpenUtau Bridge Backupsに保存します。譜面は含みません。
 
 インストールしたアプリは `~/Applications/OpenUtau AU.app`（Finderの「移動 → ホーム → アプリケーション」）にあります。
 
@@ -22,7 +24,7 @@ Apple Silicon Mac・Logic Pro向けです。Logic Proは別途必要です。イ
 
 ## 収録内容とライセンス
 
-この配布は `0.1.576-one-click.13`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
+この配布は `0.1.576-one-click.14`、OpenUtau公式0.1.576をベースにした改造版です。起動時の公式更新通知は無効です。
 
 - **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)
 
