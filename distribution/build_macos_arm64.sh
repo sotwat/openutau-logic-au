@@ -3,11 +3,11 @@ set -eu
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 app=${OPENUTAU_APP:-/Applications/OpenUtau AU.app}
-version=0.1.576-one-click.10
+version=0.1.576-one-click.11
 expected_app_sha=8c2057d28069b0a7b2c80b75a7fc557d7a5d7c0b8ac25fc09178f82293de9be0
 expected_release_app_sha=f884222706d0cacd6e3bdc75fd281d631d55955aec38ad8015c1f95842b6bb16
-expected_dll_sha=5bd2f3649105154c0f2fcf6cfa9ef5303362078aea371d4d2761ba5dcdc40365
-expected_core_sha=b48d913c6373f71e2f219eea1bc9b28aeb87c17593f6964788e10d24b83dc30e
+expected_dll_sha=f60f41a668d12b394ee0c195a03fb09af526f267a0d3842ed8ef6400b6b014ae
+expected_core_sha=e2944fe5c6eea4765e9d9f380d3e1f79f9ced3ddd3c5ec88265bd13d251e3fe0
 expected_axis_sha=3916c65a4a9d838496e2cedc9a9846c090e61998043bff637e35709ef2d09b31
 name="OpenUtau-Logic-AU-${version}-macos-arm64"
 
@@ -66,6 +66,7 @@ clang -fobjc-arc -fblocks -arch arm64 -mmacosx-version-min=11.0 -framework Cocoa
     "$repo/distribution/setup_macos.m" -o "$setup/Contents/MacOS/Setup"
 ditto "$app" "$resources/payload/OpenUtau.app"
 python3 "$repo/scripts/configure_macos_documents.py" "$resources/payload/OpenUtau.app"
+sh "$repo/scripts/bundle_chiaki.sh" "$resources/payload/OpenUtau.app" "${CHIAKI_ARCHIVE:-$repo/build/vocoders/chiaki.oudep}"
 codesign --force --deep --sign - --timestamp=none "$resources/payload/OpenUtau.app"
 ditto "$repo/build/assets/OpenUtau Bridge.component" "$resources/payload/OpenUtau Bridge.component"
 ditto "$repo/build/openutau-bridge-relay" "$resources/payload/openutau-bridge-relay"

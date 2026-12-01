@@ -2,7 +2,10 @@
 
 [最新版のセットアップZIPをダウンロード](https://github.com/sotwat/openutau-logic-au/releases/latest)
 
-ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.10** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
+ZIPを展開して「セットアップ.app」を開くと、OpenUtau AUとLogic用AUを導入できます。現在の配布は **0.1.576-one-click.11** です。Logicでの使い方は[LOGIC_SETUP.md](LOGIC_SETUP.md)、初回起動や導入条件は[同梱README](distribution/README.md)を参照してください。
+
+- **DiffSingerボコーダー選択**：トラック設定の「Vocoder」で音源の既定値と同梱のChiakiを切り替えられます。EZVは公式配布の `ezv_for_diffsinger.oudep` を「ツール → 依存関係をインストール」から導入すると選択できます。入力仕様が合うDiffSinger音源に対応します。 [Chiaki](https://github.com/chiakich/chiaki-vocoder/releases/tag/v2026.11.1)・[EZV](https://github.com/matax2bi/ezv-for-diffsinger/releases/tag/v2.0.0)
+
 
 歌声ライブラリ・譜面・Logic Proは含みません。AutoPitchwriterとEnuPitchの本体・モデル・実行環境は初回に配布元から取得するため、インターネット接続が必要です。Developer ID署名・公証はありません。
 

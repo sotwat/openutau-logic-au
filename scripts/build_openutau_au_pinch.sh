@@ -180,6 +180,13 @@ elif ! git -C "$source_dir" apply --ignore-space-change --reverse --check "$disc
     exit 1
 fi
 
+vocoder_patch="$repo/patches/openutau-vocoder-menu-0.1.576.patch"
+if git -C "$source_dir" apply --ignore-space-change --check "$vocoder_patch"; then
+    git -C "$source_dir" apply --ignore-space-change "$vocoder_patch"
+else
+    git -C "$source_dir" apply --ignore-space-change --reverse --check "$vocoder_patch"
+fi
+
 # Keep the bundled XML signature implementation on the fixed NuGet line.
 # The official 0.1.576 source resolves 10.0.11, which is affected by the
 # current NuGet advisories; apply this reproducible build-time override after

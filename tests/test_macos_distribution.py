@@ -19,8 +19,12 @@ def main():
         extensions = {ext for item in info['CFBundleDocumentTypes'] for ext in item['CFBundleTypeExtensions']}
         assert extensions == {'ust', 'ustx', 'mid', 'midi'}
         assert info['CFBundleDisplayName'] == 'OpenUtau AU'
-        assert info['CFBundleVersion'] == '0.1.576.10'
+        assert info['CFBundleVersion'] == '0.1.576.11'
         assert (resources / 'payload/OpenUtau.app/Contents/MacOS/openutau-register-files').exists()
+
+        chiaki = resources / "payload/OpenUtau.app/Contents/Resources/Vocoders/chiaki_vocoder_2026.11.1"
+        for name in ("vocoder.yaml", "chiaki_vocoder_2026.11.1.onnx", "LICENSE", "NOTICE.txt"):
+            assert (chiaki / name).is_file(), name
 
         tuning = resources / 'payload/OpenUtau.app/Contents/Resources/AutoTuning'
         for name in ('apw-arm64', 'enu.py', 'run.sh', 'requirements.txt', 'OpenHSP-LICENSE.txt'):
